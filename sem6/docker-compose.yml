@@ -1,0 +1,10 @@
+services:
+  ubuntu:
+    image: ubuntu:24.04
+    container_name: ubuntu-os
+    tty: true
+    stdin_open: true
+    volumes:
+      - ./:/labs
+      - ./ubuntu-root:/root
+    command: bash

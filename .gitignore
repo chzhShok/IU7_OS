@@ -2,4 +2,6 @@
 sem5/
 *.exe
 a.out
+client
+server
 
