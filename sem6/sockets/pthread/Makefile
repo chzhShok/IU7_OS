@@ -1,15 +1,15 @@
 CC := gcc
-CFLAGS := -pthread
+CFLAGS := -pthread -O2
 
 .PHONY: all clean
 
 all: server client
 
-server: ../pthread/server.c
-	$(CC) $(CFLAGS) -o server ../pthread/server.c
+server: server.c
+	$(CC) $(CFLAGS) -o server server.c
 
-client: ../pthread/client.c
-	$(CC) $(CFLAGS) -o client ../pthread/client.c
+client: client.c
+	$(CC) $(CFLAGS) -o client client.c
 
 clean:
 	rm -f server client *.txt

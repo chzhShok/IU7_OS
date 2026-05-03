@@ -13,7 +13,7 @@
 #include <stdint.h>
 #include <signal.h>
 
-#define PORT 8080
+#define PORT 9877
 #define N 100
 #define SB 0
 #define SE 1
@@ -42,6 +42,7 @@ void* produce(void* arg) {
     struct timespec start, end;
     int fd = (int)(intptr_t)arg;
     clock_gettime(CLOCK_MONOTONIC, &start);
+    sleep(1);
 
     if (semop(semfd, start_produce, 2) == -1) {
         if (errno == EAGAIN) {
@@ -87,6 +88,7 @@ void* consume(void* arg) {
     struct timespec start, end;
     int fd = (int)(intptr_t)arg;
     clock_gettime(CLOCK_MONOTONIC, &start);
+    sleep(1);
 
     if (semop(semfd, start_consume, 2) == -1) {
         if (errno == EAGAIN) {
@@ -166,6 +168,11 @@ int main() {
         perror("socket");
         exit(1);
     }
+    int opt = 1;
+    if (setsockopt(listenfd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
+        perror("setsockopt");
+        exit(1);
+    }
     server_addr.sin_family = AF_INET;
     server_addr.sin_addr.s_addr = htonl(INADDR_ANY);
     server_addr.sin_port = htons(PORT);
@@ -186,8 +193,6 @@ int main() {
         perror("sigaction");
         exit(1);
     }
-    int opt = 1;
-    setsockopt(listenfd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
     while (flag) {
         socklen_t clilen = sizeof(client_addr);
         int connfd = accept(listenfd, (struct sockaddr*)&client_addr, &clilen);

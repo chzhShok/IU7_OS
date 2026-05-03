@@ -6,7 +6,7 @@
 #include <time.h>
 
 #define SERVER_IP "127.0.0.1"
-#define PORT 8080
+#define PORT 9877
 
 int main() {
     struct sockaddr_in server_addr, from_addr;
@@ -60,6 +60,5 @@ int main() {
             close(sockfd);
         }
     }
-
     return 0;
 }
