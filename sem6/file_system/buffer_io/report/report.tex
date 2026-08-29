@@ -1,0 +1,452 @@
+\documentclass[a4paper,14pt]{article}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{caption}
+\usepackage{misccorr}
+\usepackage[noadjust]{cite}
+\usepackage{cmap}
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[english, russian]{babel}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{verbatim}
+\usepackage{makeidx}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{bm}
+\usepackage{esint}
+\usepackage{mathtools}
+\usepackage{listings}
+\usepackage{courier}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{ucs}
+\usepackage{titlesec}
+
+\lstset{basicstyle=\fontsize{10}{10}\selectfont,breaklines=true,inputencoding=utf8,extendedchars=true,texcl=false,escapechar=}
+
+\lstset{
+	literate=
+	{а}{{\selectfont\char224}}1
+	{б}{{\selectfont\char225}}1
+	{в}{{\selectfont\char226}}1
+	{г}{{\selectfont\char227}}1
+	{д}{{\selectfont\char228}}1
+	{е}{{\selectfont\char229}}1
+	{ё}{{\"e}}1
+	{ж}{{\selectfont\char230}}1
+	{з}{{\selectfont\char231}}1
+	{и}{{\selectfont\char232}}1
+	{й}{{\selectfont\char233}}1
+	{к}{{\selectfont\char234}}1
+	{л}{{\selectfont\char235}}1
+	{м}{{\selectfont\char236}}1
+	{н}{{\selectfont\char237}}1
+	{о}{{\selectfont\char238}}1
+	{п}{{\selectfont\char239}}1
+	{р}{{\selectfont\char240}}1
+	{с}{{\selectfont\char241}}1
+	{т}{{\selectfont\char242}}1
+	{у}{{\selectfont\char243}}1
+	{ф}{{\selectfont\char244}}1
+	{х}{{\selectfont\char245}}1
+	{ц}{{\selectfont\char246}}1
+	{ч}{{\selectfont\char247}}1
+	{ш}{{\selectfont\char248}}1
+	{щ}{{\selectfont\char249}}1
+	{ъ}{{\selectfont\char250}}1
+	{ы}{{\selectfont\char251}}1
+	{ь}{{\selectfont\char252}}1
+	{э}{{\selectfont\char253}}1
+	{ю}{{\selectfont\char254}}1
+	{я}{{\selectfont\char255}}1
+	{А}{{\selectfont\char192}}1
+	{Б}{{\selectfont\char193}}1
+	{В}{{\selectfont\char194}}1
+	{Г}{{\selectfont\char195}}1
+	{Д}{{\selectfont\char196}}1
+	{Е}{{\selectfont\char197}}1
+	{Ё}{{\"E}}1
+	{Ж}{{\selectfont\char198}}1
+	{З}{{\selectfont\char199}}1
+	{И}{{\selectfont\char200}}1
+	{Й}{{\selectfont\char201}}1
+	{К}{{\selectfont\char202}}1
+	{Л}{{\selectfont\char203}}1
+	{М}{{\selectfont\char204}}1
+	{Н}{{\selectfont\char205}}1
+	{О}{{\selectfont\char206}}1
+	{П}{{\selectfont\char207}}1
+	{Р}{{\selectfont\char208}}1
+	{С}{{\selectfont\char209}}1
+	{Т}{{\selectfont\char210}}1
+	{У}{{\selectfont\char211}}1
+	{Ф}{{\selectfont\char212}}1
+	{Х}{{\selectfont\char213}}1
+	{Ц}{{\selectfont\char214}}1
+	{Ч}{{\selectfont\char215}}1
+	{Ш}{{\selectfont\char216}}1
+	{Щ}{{\selectfont\char217}}1
+	{Ъ}{{\selectfont\char218}}1
+	{Ы}{{\selectfont\char219}}1
+	{Ь}{{\selectfont\char220}}1
+	{Э}{{\selectfont\char221}}1
+	{Ю}{{\selectfont\char222}}1
+	{Я}{{\selectfont\char223}}1
+}
+
+\lstdefinestyle{ccode}{
+	language=C,
+	basicstyle=\footnotesize\ttfamily,
+	keywordstyle=\color{blue},
+	stringstyle=\color{red!70!black},
+	commentstyle=\color{gray},
+	numbers=left,
+	numberstyle=\tiny,
+	stepnumber=1,
+	numbersep=5pt,
+	frame=single,
+	tabsize=4,
+	captionpos=b,
+	breaklines=true,
+	showstringspaces=false
+}
+
+\title{}
+\author{Ильченко Ева Андреевна}
+
+\geometry{pdftex, left = 3cm, right = 10mm, top = 2cm, bottom = 2cm}
+
+\setcounter{tocdepth}{4}
+\righthyphenmin = 2
+\tolerance = 2048
+
+\newcommand{\placeholder}[2]{%
+	\begin{figure}[H]
+		\centering
+		\IfFileExists{img/#1}{%
+			\includegraphics[width=0.9\textwidth]{img/#1}%
+		}{%
+			\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Плейсхолдер изображения\\(см. run.md)}}%
+		}
+		\caption{#2}
+	\end{figure}
+}
+
+\begin{document}
+
+	\begin{titlepage}
+		\noindent
+		\begin{tabular}{|c|c|}
+			\hline
+			\noindent
+			\begin{minipage}{0.14\textwidth}
+				\includegraphics[width=\linewidth]{img/bauman_logo.jpg}
+			\end{minipage} &
+			\noindent
+			\begin{minipage}{0.75\textwidth}\centering
+				\textbf{\newline Министерство науки и высшего образования Российской Федерации}\\
+				\textbf{Федеральное государственное автономное образовательное учреждение высшего образования}\\
+				\textbf{«Московский государственный технический университет имени Н.Э.~Баумана}\\
+				\textbf{(национальный исследовательский университет)»}\\
+				\textbf{(МГТУ им. Н.Э.~Баумана)}
+			\end{minipage} \\
+			\hline
+		\end{tabular}
+		\newline\newline
+		\noindent ФАКУЛЬТЕТ \underline{«Информатика и системы управления»} \newline\newline
+		\noindent КАФЕДРА \underline{«Программное обеспечение ЭВМ и информационные технологии»}\newline\newline\newline\newline\newline\newline\newline
+
+		\begin{center}
+			\noindent\begin{minipage}{1.0\textwidth}\centering
+				\Large\textbf{   ~~~ Лабораторная работа}\newline
+				\textbf{по дисциплине "Операционные системы"}\newline
+			\end{minipage}
+		\end{center}
+		\noindent\textbf{Тема} $\underline{\text{Буферизованный и небуферизованный ввод-вывод}}$\newline\newline
+		\noindent\textbf{Студент} $\underline{\text{Ильченко Е.\,А.}}$\newline\newline
+		\noindent\textbf{Группа} $\underline{\text{ИУ7-64Б}}$\newline\newline
+		\noindent\textbf{Преподаватель} $\underline{\text{Рязанова Н.\,Ю.}}$\newline
+
+		\begin{center}
+			\mbox{}
+			\vfill
+			Москва, \the\year~г.
+		\end{center}
+		\clearpage
+	\end{titlepage}
+
+	\section{Используемые структуры}
+
+	\subsection{Структура struct \_IO\_FILE}
+
+	\textbf{Листинг~1.} Структура \texttt{struct \_IO\_FILE}.
+	\begin{lstlisting}[style=ccode]
+struct _IO_FILE
+{
+	int _flags;		/* High-order word is _IO_MAGIC; rest is flags. */
+	
+	/* The following pointers correspond to the C++ streambuf protocol. */
+	char *_IO_read_ptr;	/* Current read pointer */
+	char *_IO_read_end;	/* End of get area. */
+	char *_IO_read_base;	/* Start of putback+get area. */
+	char *_IO_write_base;	/* Start of put area. */
+	char *_IO_write_ptr;	/* Current put pointer. */
+	char *_IO_write_end;	/* End of put area. */
+	char *_IO_buf_base;	/* Start of reserve area. */
+	char *_IO_buf_end;	/* End of reserve area. */
+	
+	/* The following fields are used to support backing up and undo. */
+	char *_IO_save_base; /* Pointer to start of non-current get area. */
+	char *_IO_backup_base;  /* Pointer to first valid character of backup area */
+	char *_IO_save_end; /* Pointer to end of non-current get area. */
+	
+	struct _IO_marker *_markers;
+	
+	struct _IO_FILE *_chain;
+	
+	int _fileno;
+	int _flags2;
+	__off_t _old_offset; /* This used to be _offset but it's too small.  */
+	
+	/* 1+column number of pbase(); 0 is unknown. */
+	unsigned short _cur_column;
+	signed char _vtable_offset;
+	char _shortbuf[1];
+	
+	_IO_lock_t *_lock;
+	#ifdef _IO_USE_OLD_IO_FILE
+};
+	\end{lstlisting}
+
+	\subsection{Структура struct stat}
+
+	\textbf{Листинг~2.} Структура \texttt{struct stat}.
+	\begin{lstlisting}[style=ccode]
+struct stat {
+	unsigned int	st_dev;
+	unsigned int	st_ino;
+	unsigned int	st_mode;
+	unsigned int	st_nlink;
+	unsigned int	st_uid;
+	unsigned int	st_gid;
+	unsigned int	st_rdev;
+	long		st_size;
+	unsigned long	st_atime;
+	unsigned long	st_mtime;
+	unsigned long	st_ctime;
+	unsigned int	st_blksize;
+	unsigned int	st_blocks;
+	unsigned int	st_flags;
+	unsigned int	st_gen;
+};
+	\end{lstlisting}
+
+	\textbf{Листинг~3.} Структура \texttt{struct files\_struct}.
+	\begin{lstlisting}[style=ccode]
+struct files_struct {
+	/*
+	* read mostly part
+	*/
+	atomic_t count;
+	bool resize_in_progress;
+	wait_queue_head_t resize_wait;
+
+	struct fdtable __rcu *fdt;
+	struct fdtable fdtab;
+	/*
+	* written part on a separate cache line in SMP
+	*/
+	spinlock_t file_lock ____cacheline_aligned_in_smp;
+	unsigned int next_fd;
+	unsigned long close_on_exec_init[1];
+	unsigned long open_fds_init[1];
+	unsigned long full_fds_bits_init[1];
+	struct file __rcu * fd_array[NR_OPEN_DEFAULT];
+};
+	\end{lstlisting}
+
+	\clearpage
+
+	\section{Программа 1}
+
+	\subsection{Однопоточный вариант}
+
+	\textbf{Листинг~4.} \texttt{Первая программа (однопоточная)}.
+	\lstinputlisting[style=ccode]{../src/prog1/main.c}
+
+	\begin{figure}[H]
+		\center{\includegraphics[scale=1]{./img/prog1_main.jpeg}} 
+		\caption{Результат выполнения программы}
+		\label{fig:prog1_main}
+	\end{figure}
+
+	Файл \texttt{alphabet.txt} содержит 26~символов (строка латинского алфавита). Системный вызов \texttt{open()} открывает файл только для чтения (\texttt{O\_RDONLY}) и возвращает файловый дескриптор~--- индекс в массиве \texttt{fd\_array} структуры \texttt{files\_struct} процесса. Дважды вызывается \texttt{fdopen()}: для одного и того же дескриптора создаются два независимых потока \texttt{FILE} (\texttt{fs1} и \texttt{fs2}) с собственными полями структуры \texttt{\_IO\_FILE}, но с общим номером дескриптора \texttt{\_fileno}. Функция \texttt{setvbuf()} задаёт для \texttt{fs1} и \texttt{fs2} пользовательские буферы \texttt{buf1} и \texttt{buf2} размером 20~байт и тип буферизации \texttt{\_IOFBF} (полная буферизация): данные сначала накапливаются в буфере и читаются из файла блоками.
+
+	При первом вызове \texttt{fscanf()} для \texttt{fs1} в буфер \texttt{buf1} записываются первые 20~символов файла, значение \texttt{f\_pos} в общей для дескриптора структуре \texttt{struct file} увеличивается на~20, в переменную \texttt{c} записывается символ \texttt{'a'}, который выводится функцией \texttt{fprintf()}. При первом вызове \texttt{fscanf()} для \texttt{fs2} в буфер \texttt{buf2} считываются оставшиеся символы файла, указатель \texttt{f\_pos} перемещается в конец файла, из буфера извлекается символ \texttt{'u'} и выводится. В цикле \texttt{while (flag1 == 1 || flag2 == 1)} символы из \texttt{buf1} и \texttt{buf2} поочерёдно выводятся на экран, пока один из буферов не опустеет, затем последовательно выводятся оставшиеся символы второго буфера.
+	
+	\subsection{Схема связи структур}
+	
+	\begin{figure}[H]
+		\center{\includegraphics[scale=0.4]{./img/1-1.png}} 
+		\caption{Схема связи структур}
+		\label{fig:1-1}
+	\end{figure}
+	
+	\subsection{Вариант с одним дополнительным потоком}
+
+	\textbf{Листинг~5.} \texttt{Первая программа (многопоточная)}.
+	\lstinputlisting[style=ccode]{../src/prog1/thread.c}
+
+	\begin{figure}[H]
+		\center{\includegraphics[scale=1]{./img/prog1_thread.jpeg}} 
+		\caption{Результат выполнения программы}
+		\label{fig:prog1_thread}
+	\end{figure}
+
+	В многопоточной реализации программы вывод зависит от планирования потоков в системе. Первый поток чаще всего успевает отработать первым, из-за временных затрат на создание второго потока.
+
+	\clearpage
+
+	\section{Программа 2}
+
+	\subsection{Однопоточный вариант}
+
+	\textbf{Листинг~6.} \texttt{Вторая программа (однопоточная)}.
+	\lstinputlisting[style=ccode]{../src/prog2/main.c}
+
+	\begin{figure}[H]
+		\center{\includegraphics[scale=1]{./img/prog2_main.jpeg}} 
+		\caption{Результат выполнения программы}
+		\label{fig:prog2_main}
+	\end{figure}
+
+	Во второй программе один и тот же файл \texttt{alphabet.txt} открывается дважды только для чтения (\texttt{O\_RDONLY}). Системный вызов \texttt{open()} создаёт файловый дескриптор в таблице открытых файлов процесса и запись в системной таблице открытых файлов. Поскольку файл открывается дважды, в системной таблице создаются два независимых дескриптора, для каждого из которых ядро формирует отдельную структуру \texttt{struct file} с собственным полем \texttt{f\_pos}~--- текущим смещением в файле, смещения управляются независимо.
+
+	В цикле поочерёдно вызываются системные вызовы \texttt{read()} и \texttt{write()} (вывод в стандартный поток). При каждом \texttt{read()} соответствующее поле \texttt{f\_pos} увеличивается, и оба дескриптора последовательно проходят все 26~позиций файла с начала, независимо друг от друга. В результате каждый символ выводится дважды.
+
+	\subsection{Схема связи структур}
+
+	\begin{figure}[H]
+		\center{\includegraphics[scale=0.5]{./img/1-2.png}} 
+		\caption{Схема связи структур}
+		\label{fig:1-2}
+	\end{figure}
+
+	\subsection{Вариант с одним дополнительным потоком}
+
+	\textbf{Листинг~7.} \texttt{Вторая программа (с 1 дополнительным потоком)}.
+	\lstinputlisting[style=ccode]{../src/prog2/thread1.c}
+
+	\begin{figure}[H]
+		\center{\includegraphics[scale=1]{./img/prog2_thread1.jpeg}} 
+		\caption{Результат выполнения программы}
+		\label{fig:prog2_thread1}
+	\end{figure}
+
+	В данной реализации также создаются два файловых дескриптора, но один обрабатывается в основном потоке (\texttt{fd1}), а второй~--- в отдельном созданном потоке (\texttt{fd2} передаётся функции \texttt{reader()} через \texttt{pthread\_create()}). Каждый дескриптор связан с собственной структурой \texttt{struct file} в ядре, эти структуры содержат отдельные значения текущего смещения в файле, что обеспечивает независимое перемещение указателя \texttt{f\_pos}. Функция \texttt{reader()} реализует цикл чтения по одному символу из файла и немедленного вывода его в стандартный поток (\texttt{STDOUT\_FILENO}) с помощью системного вызова \texttt{write()}), аналогичный цикл выполняет главный поток для \texttt{fd1} с использованием \texttt{read()} и \texttt{write()}. В случае многопоточной программы алфавит будет выведен 2~раза, но порядок вывода символов заранее предсказать невозможно. Как и ранее, вывод символов может перемешиваться из-за отсутствия синхронизации между потоками.
+
+	\subsection{Вариант с двумя дополнительными потоками}
+
+	\textbf{Листинг~8.} \texttt{Вторая программа (с 2 дополнительными потоками)}.
+	\lstinputlisting[style=ccode]{../src/prog2/thread2.c}
+
+	\begin{figure}[H]
+		\center{\includegraphics[scale=1]{./img/prog2_thread2_1.jpeg}} 
+		\caption{Результат выполнения программы 1}
+		\label{fig:prog2_thread2_1}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\center{\includegraphics[scale=0.7]{./img/prog2_thread2_2.jpeg}} 
+		\caption{Результат выполнения программы 2}
+		\label{fig:prog2_thread2_2}
+	\end{figure}
+
+	В многопоточной реализации системный вызов \texttt{open()} также дважды используется для открытия одного и того же файла \texttt{alphabet.txt} в режиме \texttt{O\_RDONLY}. В результате создаются два независимых файловых дескриптора, каждый из которых связан с собственной структурой \texttt{struct file} в ядре. Эти структуры содержат отдельные значения текущего смещения в файле, что обеспечивает независимое перемещение указателя \texttt{f\_pos} для каждого дескриптора.
+
+	Однако, в отличие от однопоточной версии, где чтение из обоих дескрипторов осуществляется последовательно в рамках одного потока, многопоточная реализация организует параллельную обработку с использованием двух дополнительных потоков, создаваемых с помощью \texttt{pthread\_create()}. В каждый поток передаётся адрес элемента массива \texttt{\&fd[i]}, функция \texttt{reader()} читает через \texttt{*pfd} по одному символу и немедленно выводит его в стандартный поток (\texttt{STDOUT\_FILENO}) с помощью системного вызова \texttt{write()}. Главный поток только создаёт потоки и ожидает их завершения (\texttt{pthread\_join}). В случае многопоточной программы алфавит будет выведен 2~раза, но порядок вывода символов заранее предсказать невозможно, при нескольких запусках вывод может отличаться.
+
+	\clearpage
+
+	\section{Программа 3}
+
+	\subsection{Буферизованная запись}
+
+	\subsubsection{Однопоточный вариант}
+
+	\textbf{Листинг~9.} \texttt{Третья программа (однопоточная)}.
+	\lstinputlisting[style=ccode]{../src/prog3/buf_main.c}
+
+	\begin{figure}[H]
+		\center{\includegraphics[scale=0.7]{./img/prog3_buf_main.jpeg}} 
+		\caption{Результат выполнения программы}
+		\label{fig:prog3_buf_main}
+	\end{figure}
+
+	В программе файл \texttt{result.txt} дважды открывается на запись функцией \texttt{fopen()} из библиотеки буферизованного ввода-вывода \texttt{stdio.h} с режимом \texttt{"w"}. В результате выполнения \texttt{fopen()} в системной таблице открытых файлов создаются два дескриптора \texttt{struct file}, каждый из которых имеет собственное поле \texttt{f\_pos}, при этом оба дескриптора ссылаются на один и тот же inode. Каждый вызов \texttt{fopen()} также инициализирует связанную структуру \texttt{\_IO\_FILE} и возвращает указатель типа \texttt{FILE} (\texttt{fs1}, \texttt{fs2}).
+
+	Функция \texttt{fprintf()} выполняет буферизованный вывод. Запись из буфера в файл выполняется при заполнении буфера, при вызове \texttt{fflush()} или при \texttt{fclose()}. В цикле нечётные буквы алфавита записываются в \texttt{fs1}, чётные~--- в \texttt{fs2}, после каждого \texttt{fprintf()} вызывается \texttt{stat()}, поэтому видно, что до \texttt{fclose} значение \texttt{st\_size} остаётся равным нулю.
+
+	При \texttt{fclose(fs1)} буфер первого потока сбрасывается в файл (\texttt{st\_size} становится 13). При \texttt{fclose(fs2)} содержимое файла снова усекается, а буфер второго потока записывается с позиции~0. В результате данные, записанные через \texttt{fs1}, перезаписываются содержимым буфера \texttt{fs2}, в файле остаются только чётные буквы. Произошла потеря данных при двойном буферизованном открытии файла на запись. Чтобы её избежать, при втором открытии можно использовать режим \texttt{"a"}: тогда при \texttt{fclose(fs2)} буфер допишется в конец файла, а не затрёт уже записанные символы.
+
+	\subsection{Схема связи структур}
+
+	\begin{figure}[H]
+		\center{\includegraphics[scale=0.5]{./img/1-3-1.png}} 
+		\caption{Схема связи структур}
+		\label{fig:1-3-1}
+	\end{figure}
+
+	\subsection{Небуферизованная запись}
+
+	\subsubsection{Однопоточный вариант}
+
+	\textbf{Листинг~11.} \texttt{Третья программа (однопоточная)}.
+	\lstinputlisting[style=ccode]{../src/prog3/unbuf_main.c}
+
+	\begin{figure}[H]
+		\center{\includegraphics[scale=0.7]{./img/prog3_unbuf_main.jpeg}} 
+		\caption{Результат выполнения программы}
+		\label{fig:prog3_unbuf_main}
+	\end{figure}
+
+	В небуферизованной программе файл \texttt{result.txt} дважды открывается системным вызовом \texttt{open()}. Создаются два независимых файловых дескриптора, каждый связан с собственной структурой \texttt{struct file} в ядре и собственным полем \texttt{f\_pos}, оба указывают на один inode.
+
+	В цикле нечётные символы записываются через \texttt{write(fd1, \ldots)}, чётные~--- через \texttt{write(fd2, \ldots)}. Каждый \texttt{write()}~--- системный вызов: байт сразу попадает в страничный кэш ядра, и \texttt{st\_size} в строках \texttt{write:} растёт уже в процессе работы программы, а не только после \texttt{close}.
+
+	Оба дескриптора пишут с позиции~0 и перезаписывают одни и те же байты, итоговый \texttt{st\_size}~=~13.
+	
+	\subsection{Схема связи структур}
+	
+	\begin{figure}[H]
+		\center{\includegraphics[scale=0.5]{./img/1-3-2.png}} 
+		\caption{Схема связи структур}
+		\label{fig:1-3-2}
+	\end{figure}
+
+	\subsection{Способы избежать потери данных}
+
+	Потеря данных связана с двумя \texttt{struct file} и с отложенной записью буферов \texttt{stdio} до \texttt{fclose()}. Возможные решения:
+
+	\begin{itemize}
+		\item режим \texttt{"a"} или \texttt{O\_APPEND} при втором открытии~--- запись идёт в конец файла, \texttt{fclose} не усекает уже записанное;
+		\item \texttt{fflush()} между обращениями к \texttt{fs1} и \texttt{fs2} (для буферизованного варианта);
+		\item одно открытие файла~--- один \texttt{FILE *} или \texttt{fd}, один \texttt{f\_pos}.
+	\end{itemize}
+
+	\clearpage
+
+	\section{Выводы}
+
+	В ходе работы исследованы буферизованный и небуферизованный ввод-вывод в Linux.
+
+	В первой программе два потока \texttt{FILE} разделяют одну структуру \texttt{struct file} и общее поле \texttt{f\_pos}, но имеют отдельные буферы \texttt{\_IO\_FILE}. Чтение блоками по 20~байт и поочерёдный вывод из двух буферов дают чередование символов из начала и конца файла, затем~--- остаток более длинного буфера.
+
+	Во второй программе два вызова \texttt{open()} создают два независимых \texttt{struct file} с разными \texttt{f\_pos}, ссылающихся на один inode. Каждый дескриптор проходит файл с начала, поэтому каждый символ выводится дважды. В многопоточных вариантах порядок вывода определяется планировщиком.
+
+	В третьей программе при буферизованной записи (\texttt{fopen}/\texttt{fprintf}) данные до сброса буфера не меняют \texttt{st\_size}, а при \texttt{fclose} второго потока с режимом \texttt{"w"} происходит усечение файла и потеря данных первого буфера. При небуферизованной записи (\texttt{open}/\texttt{write}) каждый байт сразу попадает в страничный кэш, но два дескриптора с независимыми \texttt{f\_pos} перезаписывают одни и те же смещения, и в файле остаётся 13~символов.
+
+\end{document}
